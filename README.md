@@ -1,34 +1,6 @@
----
-license: cc-by-4.0
-language:
-- code
-task_categories:
-- text-classification
-tags:
-- decompilation
-- binary-analysis
-- stl
-- cpp
-- code
-pretty_name: STLBench
-size_categories:
-- 10K<n<100K
-configs:
-- config_name: default
-  data_files:
-  - split: train
-    path: data/train.parquet
-  - split: validation
-    path: data/validation.parquet
-  - split: test
-    path: data/test.parquet
----
-
 # STLBench
 
 STLBench is a function-level dataset for **C++ STL container type recovery from stripped binaries**. Each record pairs a function's ground-truth C++ source with its stripped-binary disassembly, control-flow graph (CFG), Ghidra pseudo-code, and a multi-label set of STL container types used by the function.
-
-> **Anonymous release for double-blind review.** Authors and project repository will be revealed after the review period.
 
 ## Summary
 
@@ -88,8 +60,6 @@ The corpus is built by a stripped-binary extraction pipeline that, for each sele
 
 Records that fail at any stage are dropped (overall pipeline retention 81%; per-opt success 93.5–98.6%).
 
-The construction pipeline source code will be released after de-anonymization.
-
 ## Splits
 
 Splits are made at the **problem level** (`problem_name`), not at the function or record level. This matches the leakage-prevention protocol used in our experiments and prevents near-duplicate solutions of the same problem from spanning train/val/test.
@@ -122,14 +92,10 @@ The compiled artifacts (`stripped_asm`, `cfg_dot`, `ghidra_pseudo`) are derivati
 ## Citation
 
 ```bibtex
-@misc{stlbench2026,
-  title  = {{STLBench}: A Stripped-Binary Dataset for {STL} Container Type Recovery},
-  author = {Anonymous},
-  year   = {2026},
-  note   = {Anonymized for review.}
+@article{wang2026still,
+  title={STILL: Recovering Lowered STL Semantics for LLM-assisted C++ Decompilation},
+  author={Wang, Xiaohan and Leach, Kevin},
+  journal={arXiv preprint arXiv:2608.26408},
+  year={2026}
 }
 ```
-
-## Contact
-
-Anonymous during the review period.
